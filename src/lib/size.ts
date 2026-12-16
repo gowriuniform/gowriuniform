@@ -26,6 +26,44 @@ export const MED_SIZE_CHART: SizeRow[] = [
   { size: "3XL", chest: 46 },
 ];
 
+/** Indian kids school shoe sizes (UK-style numbering used by most Indian school shoe brands) */
+export type ShoeSizeRow = {
+  size: string;
+  footCm: string;
+  uk: string;
+  eu: string;
+  age: string;
+};
+
+export const SHOE_SIZE_CHART: ShoeSizeRow[] = [
+  { size: "1", footCm: "13.0", uk: "1", eu: "32", age: "3–4" },
+  { size: "2", footCm: "13.7", uk: "2", eu: "33", age: "4–5" },
+  { size: "3", footCm: "14.5", uk: "3", eu: "34", age: "5–6" },
+  { size: "4", footCm: "15.2", uk: "4", eu: "35", age: "6–7" },
+  { size: "5", footCm: "16.0", uk: "5", eu: "36", age: "7–8" },
+  { size: "6", footCm: "16.8", uk: "6", eu: "37", age: "8–9" },
+  { size: "7", footCm: "17.5", uk: "7", eu: "38", age: "9–10" },
+  { size: "8", footCm: "18.3", uk: "8", eu: "39", age: "10–11" },
+  { size: "9", footCm: "19.0", uk: "9", eu: "40", age: "11–12" },
+  { size: "10", footCm: "19.8", uk: "10", eu: "41", age: "12–13" },
+  { size: "11", footCm: "20.5", uk: "11", eu: "42", age: "13–14" },
+  { size: "12", footCm: "21.3", uk: "12", eu: "43", age: "14–15" },
+  { size: "13", footCm: "22.0", uk: "13", eu: "44", age: "15+" },
+];
+
+export function recommendShoeSize(footCm: number) {
+  let best = SHOE_SIZE_CHART[0];
+  let bestDiff = Math.abs(parseFloat(best.footCm) - footCm);
+  for (const row of SHOE_SIZE_CHART) {
+    const d = Math.abs(parseFloat(row.footCm) - footCm);
+    if (d < bestDiff) {
+      best = row;
+      bestDiff = d;
+    }
+  }
+  return best;
+}
+
 export function recommendSchoolSize(
   chestIn: number,
   fit: "slim" | "regular" | "relaxed" = "regular"
