@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { findBySlug, PRODUCTS, productSlug } from "@/lib/products";
 import { formatINR, REGION_LABEL } from "@/lib/format";
 import { SCHOOL_SIZE_CHART, MED_SIZE_CHART } from "@/lib/size";
+import { AddToCart } from "@/components/AddToCart";
 
 type Params = Promise<{ slug: string }>;
 
@@ -23,10 +24,11 @@ export default async function ProductPage({ params }: { params: Params }) {
   if (!product) notFound();
 
   const needsSize = ["uniforms", "scrubs", "coats"].includes(product.cat);
-  const sizes =
-    product.cat === "uniforms"
+  const sizes = needsSize
+    ? product.cat === "uniforms"
       ? SCHOOL_SIZE_CHART.map((r) => r.size)
-      : MED_SIZE_CHART.map((r) => r.size);
+      : MED_SIZE_CHART.map((r) => r.size)
+    : undefined;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -54,23 +56,17 @@ export default async function ProductPage({ params }: { params: Params }) {
             )}
             <span className="text-3xl font-bold text-slate-900">{formatINR(product.price)}</span>
           </div>
-          {needsSize && (
-            <div className="mt-6">
-              <p className="mb-2 text-sm font-semibold text-slate-800">Size</p>
-              <div className="flex flex-wrap gap-2">
-                {sizes.map((s) => (
-                  <span key={s} className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700">{s}</span>
-                ))}
-              </div>
-              <p className="mt-2 text-xs text-slate-500">
-                <Link href="/size-guide" className="font-medium text-teal-700 hover:underline">Open size guide</Link>
-              </p>
-            </div>
-          )}
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/cart" className="rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800">Add to cart (demo)</Link>
-            <Link href="/size-guide" className="rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50">Size guide</Link>
+          <div className="mt-8">
+            <AddToCart
+              productId={product.id}
+              name={product.name}
+              price={product.price}
+              sizes={sizes}
+            />
           </div>
+          <p className="mt-4 text-xs text-slate-500">
+            <Link href="/size-guide" className="font-medium text-teal-700 hover:underline">Open size guide</Link>
+          </p>
         </div>
       </div>
     </div>
