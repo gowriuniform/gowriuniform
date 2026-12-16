@@ -10,6 +10,7 @@ const links = [
   { href: "/cart", label: "Cart" },
   { href: "/login", label: "Login" },
   { href: "/school-admin", label: "School" },
+  { href: "/admin/inventory", label: "Inventory" },
 ];
 
 export function Header() {
