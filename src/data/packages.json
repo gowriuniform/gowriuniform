@@ -4,8 +4,8 @@
     "name": "Primary Complete Kit",
     "grade": "3-5",
     "discountPercent": 12,
-    "desc": "Uniform set + school bag + shoes + socks",
-    "productIds": ["u-primary-shirt", "u-primary-lower", "b1"],
+    "desc": "Uniform set + school bag",
+    "productIds": ["u1", "b1"],
     "extraItems": ["Black school shoes", "White socks (2 pairs)"],
     "cbse": true
   },
@@ -14,8 +14,8 @@
     "name": "Middle School Complete Kit",
     "grade": "6-8",
     "discountPercent": 10,
-    "desc": "Uniform + bag + shoes + belt",
-    "productIds": ["u-middle-shirt", "u-middle-trouser", "b2"],
+    "desc": "Uniform + bag",
+    "productIds": ["u2", "b2"],
     "extraItems": ["Black school shoes", "Belt"],
     "cbse": true
   },
@@ -24,8 +24,8 @@
     "name": "Senior School Complete Kit",
     "grade": "9-12",
     "discountPercent": 10,
-    "desc": "Uniform + backpack + shoes + tie",
-    "productIds": ["u-senior-shirt", "u-senior-trouser", "b3"],
+    "desc": "Uniform + backpack",
+    "productIds": ["u3", "b3"],
     "extraItems": ["Black formal shoes", "School tie"],
     "cbse": true
   },
@@ -35,7 +35,7 @@
     "grade": "all",
     "discountPercent": 8,
     "desc": "Daily uniform set with matching bag",
-    "productIds": ["u-primary-shirt", "u-primary-lower", "b1"],
+    "productIds": ["u1", "b1"],
     "extraItems": [],
     "cbse": true
   },
