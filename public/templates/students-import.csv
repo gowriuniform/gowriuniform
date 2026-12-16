@@ -1,0 +1,3 @@
+AdmissionNo,Name,Class,Section,Gender,DOB,Chest_in,Waist_in,Height_cm,ShirtSize,BottomSize,ParentName,ParentPhone,ParentEmail,HomeAddress,City,Pin,House
+A001,Aarav Sharma,6,A,Boy,2014-05-12,30,25,140,30,30,Ravi Sharma,9876543210,parent@example.com,12 MG Road,Delhi,110001,Blue
+A002,Ananya Patel,6,A,Girl,2014-08-03,28,24,138,28,28,Meera Patel,9876543211,,45 Park Street,Mumbai,400001,Red
