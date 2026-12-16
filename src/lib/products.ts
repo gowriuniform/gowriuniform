@@ -1,4 +1,6 @@
-import data from "@/data/products.json";
+import uniformsA from "@/data/products-uniforms-a.json";
+import uniformsB from "@/data/products-uniforms-b.json";
+import other from "@/data/products-other.json";
 
 export type Product = {
   id: string;
@@ -14,14 +16,14 @@ export type Product = {
   cbse?: boolean;
 };
 
-export const PRODUCTS = data as Product[];
+export const PRODUCTS = [...uniformsA, ...uniformsB, ...other] as Product[];
 
 export function productById(id: string) {
   return PRODUCTS.find((p) => p.id === id);
 }
 
 export function slugify(name: string) {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|$)/g, "");
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
 export function productSlug(p: Product) {
