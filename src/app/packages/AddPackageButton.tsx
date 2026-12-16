@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { addToCart } from "@/lib/cart";
-import type { Package } from "@/lib/packages";
+import type { PricedPackage } from "@/lib/packages";
 
-export function AddPackageButton({ pkg }: { pkg: Package }) {
+export function AddPackageButton({ pkg }: { pkg: PricedPackage }) {
   const [added, setAdded] = useState(false);
   const router = useRouter();
 

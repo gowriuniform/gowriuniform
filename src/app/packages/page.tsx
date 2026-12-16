@@ -10,7 +10,7 @@ export default function PackagesPage() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-3xl font-bold text-slate-900">School Packages</h1>
       <p className="mt-1 text-slate-600">
-        Complete kits — uniform + bag + shoes, or books + stationery. One click, ready for school.
+        Prices update automatically from the products inside each kit, with a bundle discount.
       </p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -24,19 +24,25 @@ export default function PackagesPage() {
             </div>
             <p className="mt-1 text-sm text-slate-600">{pkg.desc}</p>
             <p className="mt-2 text-xs font-medium uppercase tracking-wide text-slate-500">
-              {pkg.grade === "all" ? "All grades" : `Grades ${pkg.grade}`}
+              {pkg.grade === "all" ? "All grades" : `Grades ${pkg.grade}`} · {pkg.discountPercent}% off
             </p>
             <ul className="mt-3 space-y-1 text-sm text-slate-700">
-              {pkg.includes.map((item) => (
-                <li key={item}>• {item}</li>
+              {pkg.items.map((item) => (
+                <li key={item.id}>• {item.name} — {formatINR(item.price)}</li>
+              ))}
+              {pkg.extraItems.map((extra) => (
+                <li key={extra}>• {extra}</li>
               ))}
             </ul>
             <div className="mt-auto flex items-end justify-between pt-5">
               <div>
-                {pkg.mrp > pkg.price && (
-                  <span className="mr-2 text-sm text-slate-400 line-through">{formatINR(pkg.mrp)}</span>
+                {pkg.savings > 0 && (
+                  <span className="mr-2 text-sm text-slate-400 line-through">{formatINR(pkg.baseTotal)}</span>
                 )}
                 <span className="text-xl font-bold text-slate-900">{formatINR(pkg.price)}</span>
+                {pkg.savings > 0 && (
+                  <p className="text-xs text-emerald-700">Save {formatINR(pkg.savings)}</p>
+                )}
               </div>
               <AddPackageButton pkg={pkg} />
             </div>
