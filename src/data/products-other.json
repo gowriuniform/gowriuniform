@@ -73,5 +73,17 @@
   {"id":"d5","name":"Half-Sleeve White Lab Coat","cat":"coats","grade":"","price":799,"mrp":999,"gender":"unisex","desc":"Half sleeves · students, nurses & interns · breathable","tags":["sale"],"regions":[],"cbse":false},
   {"id":"d6","name":"Dental Coat (Short, Surgical Collar)","cat":"coats","grade":"","price":1099,"mrp":1349,"gender":"unisex","desc":"Shorter length · mandarin/surgical collar · dental clinics","tags":["new"],"regions":[],"cbse":false},
   {"id":"d7","name":"Nurse White Coat (Full Sleeve)","cat":"coats","grade":"","price":899,"mrp":1149,"gender":"girl","desc":"Classic white nurse coat · 3 pockets · hospital use","tags":[],"regions":[],"cbse":false},
-  {"id":"d8","name":"Medical Student Lab Coat (Mid-Thigh)","cat":"coats","grade":"","price":749,"mrp":949,"gender":"unisex","desc":"Lighter mid-thigh length · clinical postings","tags":["kit"],"regions":[],"cbse":false}
+  {"id":"d8","name":"Medical Student Lab Coat (Mid-Thigh)","cat":"coats","grade":"","price":749,"mrp":949,"gender":"unisex","desc":"Lighter mid-thigh length · clinical postings","tags":["kit"],"regions":[],"cbse":false},
+  {"id":"d9","name":"Dental Coat – Light Blue","cat":"coats","grade":"","price":1099,"mrp":1349,"gender":"unisex","desc":"Light blue · short length · surgical collar · dental clinics","tags":["new"],"regions":[],"cbse":false},
+  {"id":"d10","name":"Dental Coat – White","cat":"coats","grade":"","price":1099,"mrp":1349,"gender":"unisex","desc":"White · short length · surgical collar · dental clinics","tags":[],"regions":[],"cbse":false},
+  {"id":"d11","name":"Knee-Length Lab Coat – Light Blue","cat":"coats","grade":"","price":999,"mrp":1299,"gender":"unisex","desc":"Light blue · 3 pockets · hospital & lab use","tags":[],"regions":[],"cbse":false},
+  {"id":"d12","name":"Knee-Length Lab Coat – Navy","cat":"coats","grade":"","price":999,"mrp":1299,"gender":"unisex","desc":"Navy · 3 pockets · professional look","tags":[],"regions":[],"cbse":false},
+  {"id":"d13","name":"Half-Sleeve Lab Coat – Light Blue","cat":"coats","grade":"","price":799,"mrp":999,"gender":"unisex","desc":"Light blue · half sleeves · students & interns","tags":[],"regions":[],"cbse":false},
+  {"id":"d14","name":"Half-Sleeve Lab Coat – Navy","cat":"coats","grade":"","price":799,"mrp":999,"gender":"unisex","desc":"Navy · half sleeves · breathable · daily use","tags":[],"regions":[],"cbse":false},
+  {"id":"d15","name":"Nurse Coat – Ceil Blue","cat":"coats","grade":"","price":899,"mrp":1149,"gender":"girl","desc":"Ceil blue · full sleeve · 3 pockets · nursing","tags":[],"regions":[],"cbse":false},
+  {"id":"d16","name":"Nurse Coat – Light Pink","cat":"coats","grade":"","price":899,"mrp":1149,"gender":"girl","desc":"Light pink · full sleeve · 3 pockets · nursing","tags":[],"regions":[],"cbse":false},
+  {"id":"d17","name":"Medical Student Lab Coat – Light Blue","cat":"coats","grade":"","price":749,"mrp":949,"gender":"unisex","desc":"Light blue · mid-thigh · clinical postings","tags":[],"regions":[],"cbse":false},
+  {"id":"d18","name":"Premium Doctor Coat – Navy","cat":"coats","grade":"","price":1499,"mrp":1799,"gender":"unisex","desc":"Navy · embroidery ready · name/logo option","tags":[],"regions":[],"cbse":false},
+  {"id":"d19","name":"Short OPD Coat – Light Blue","cat":"coats","grade":"","price":849,"mrp":1099,"gender":"unisex","desc":"Light blue · hip length · daily OPD","tags":[],"regions":[],"cbse":false},
+  {"id":"d20","name":"Full-Length Lab Coat – Light Blue","cat":"coats","grade":"","price":1199,"mrp":1499,"gender":"unisex","desc":"Light blue · long formal coat · teaching hospitals","tags":[],"regions":[],"cbse":false}
 ]
