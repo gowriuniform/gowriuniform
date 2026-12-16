@@ -2,8 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { findBySlug, PRODUCTS, productSlug } from "@/lib/products";
 import { formatINR, REGION_LABEL } from "@/lib/format";
-import { SCHOOL_SIZE_CHART, MED_SIZE_CHART } from "@/lib/size";
+import { SCHOOL_SIZE_CHART, MED_SIZE_CHART, SHOE_SIZE_CHART } from "@/lib/size";
 import { AddToCart } from "@/components/AddToCart";
+import { ShoeSizeChart } from "@/components/ShoeSizeChart";
 import { getStockForProduct } from "@/lib/inventory";
 
 type Params = Promise<{ slug: string }>;
@@ -26,12 +27,26 @@ export default async function ProductPage({ params }: { params: Params }) {
 
   const stock = await getStockForProduct(product.id);
 
-  const needsSize = ["uniforms", "scrubs", "coats"].includes(product.cat);
+  const isShoe = product.cat === "shoes" && product.id !== "sh12";
+  const needsSize = isShoe || ["uniforms", "scrubs", "coats"].includes(product.cat);
   const sizes = needsSize
-    ? product.cat === "uniforms"
-      ? SCHOOL_SIZE_CHART.map((r) => r.size)
-      : MED_SIZE_CHART.map((r) => r.size)
+    ? isShoe
+      ? SHOE_SIZE_CHART.map((r) => r.size)
+      : product.cat === "uniforms"
+        ? SCHOOL_SIZE_CHART.map((r) => r.size)
+        : MED_SIZE_CHART.map((r) => r.size)
     : undefined;
+
+  const emoji =
+    product.cat === "bags"
+      ? "🎒"
+      : product.cat === "shoes"
+        ? "👟"
+        : product.cat === "scrubs" || product.cat === "coats"
+          ? "🩺"
+          : product.cat === "supplies"
+            ? "✏️"
+            : "👕";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -40,7 +55,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       </p>
       <div className="grid gap-10 lg:grid-cols-2">
         <div className="flex aspect-square items-center justify-center rounded-3xl bg-gradient-to-br from-slate-100 to-slate-200 text-7xl">
-          {product.cat === "bags" ? "🎒" : product.cat === "scrubs" || product.cat === "coats" ? "🩺" : "👕"}
+          {emoji}
         </div>
         <div>
           <div className="mb-3 flex flex-wrap gap-2">
@@ -73,6 +88,18 @@ export default async function ProductPage({ params }: { params: Params }) {
           </p>
         </div>
       </div>
+
+      {isShoe && (
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold text-slate-900">Shoe size chart</h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Measure the longer foot in cm (heel to longest toe). If between sizes, choose the larger size.
+          </p>
+          <div className="mt-4">
+            <ShoeSizeChart />
+          </div>
+        </section>
+      )}
     </div>
   );
 }
