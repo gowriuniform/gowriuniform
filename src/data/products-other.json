@@ -35,9 +35,22 @@
   {"id":"s3","name":"Men’s Doctor / Staff Scrub Set","cat":"scrubs","grade":"","price":1349,"mrp":1649,"gender":"boy","desc":"Relaxed fit · multiple pockets","tags":[],"regions":[],"cbse":false},
   {"id":"s4","name":"Premium Anti-Microbial Scrub Suit","cat":"scrubs","grade":"","price":1899,"mrp":2299,"gender":"unisex","desc":"Fluid resistant · odour control · OT / ICU","tags":["sale"],"regions":[],"cbse":false},
   {"id":"s5","name":"Scrub Cap + Mask Combo","cat":"scrubs","grade":"","price":349,"mrp":449,"gender":"unisex","desc":"Matching set · adjustable","tags":[],"regions":[],"cbse":false},
+  {"id":"s6","name":"OT Surgical Scrub Set (Jade Green)","cat":"scrubs","grade":"","price":1449,"mrp":1799,"gender":"unisex","desc":"Classic OT green · V-neck · drawstring pant · theatre use","tags":["new"],"regions":[],"cbse":false},
+  {"id":"s7","name":"Navy Doctor Scrub Set","cat":"scrubs","grade":"","price":1499,"mrp":1849,"gender":"unisex","desc":"Navy blue · professional · hides stains · OPD & wards","tags":["kit"],"regions":[],"cbse":false},
+  {"id":"s8","name":"Ceil Blue Nurse Scrub Set","cat":"scrubs","grade":"","price":1299,"mrp":1599,"gender":"girl","desc":"Light ceil blue · multi-pocket · long ward shifts","tags":["new"],"regions":[],"cbse":false},
+  {"id":"s9","name":"Mandarin Collar Doctor Scrub Set","cat":"scrubs","grade":"","price":1699,"mrp":2099,"gender":"unisex","desc":"Formal mandarin collar · consultants & seniors","tags":["new"],"regions":[],"cbse":false},
+  {"id":"s10","name":"Black Modern Scrub Set","cat":"scrubs","grade":"","price":1549,"mrp":1899,"gender":"unisex","desc":"Sleek black · private clinics & modern hospitals","tags":[],"regions":[],"cbse":false},
+  {"id":"s11","name":"Jogger-Style Scrub Set","cat":"scrubs","grade":"","price":1599,"mrp":1999,"gender":"unisex","desc":"Tapered ankle · athletic fit · physio & active roles","tags":["new"],"regions":[],"cbse":false},
+  {"id":"s12","name":"Mock Wrap Scrub Top + Pant","cat":"scrubs","grade":"","price":1649,"mrp":2049,"gender":"girl","desc":"Stylish wrap-look top · private hospital favourite","tags":[],"regions":[],"cbse":false},
+  {"id":"s13","name":"Under-Scrub Full Sleeve Tee (White)","cat":"scrubs","grade":"","price":499,"mrp":649,"gender":"unisex","desc":"Soft moisture-wick base layer · wear under scrubs","tags":[],"regions":[],"cbse":false},
+  {"id":"s14","name":"Royal Blue Nursing Scrub Set","cat":"scrubs","grade":"","price":1349,"mrp":1649,"gender":"unisex","desc":"Royal blue · senior nursing · durable poly-cotton","tags":["kit"],"regions":[],"cbse":false},
 
   {"id":"d1","name":"Standard White Lab Coat (Knee Length)","cat":"coats","grade":"","price":999,"mrp":1299,"gender":"unisex","desc":"3 pockets · medical college standard","tags":["kit"],"regions":[],"cbse":false},
   {"id":"d2","name":"Premium Doctor Coat (Embroidery Ready)","cat":"coats","grade":"","price":1499,"mrp":1799,"gender":"unisex","desc":"Soft poly-cotton · name/logo option","tags":["new"],"regions":[],"cbse":false},
   {"id":"d3","name":"Short Consultation / OPD Coat","cat":"coats","grade":"","price":849,"mrp":1099,"gender":"unisex","desc":"Hip length · lightweight · daily OPD","tags":[],"regions":[],"cbse":false},
-  {"id":"d4","name":"Full-Length Formal Lab Coat","cat":"coats","grade":"","price":1199,"mrp":1499,"gender":"unisex","desc":"Long formal coat · teaching hospitals","tags":[],"regions":[],"cbse":false}
+  {"id":"d4","name":"Full-Length Formal Lab Coat","cat":"coats","grade":"","price":1199,"mrp":1499,"gender":"unisex","desc":"Long formal coat · teaching hospitals","tags":[],"regions":[],"cbse":false},
+  {"id":"d5","name":"Half-Sleeve White Lab Coat","cat":"coats","grade":"","price":799,"mrp":999,"gender":"unisex","desc":"Half sleeves · students, nurses & interns · breathable","tags":["sale"],"regions":[],"cbse":false},
+  {"id":"d6","name":"Dental Coat (Short, Surgical Collar)","cat":"coats","grade":"","price":1099,"mrp":1349,"gender":"unisex","desc":"Shorter length · mandarin/surgical collar · dental clinics","tags":["new"],"regions":[],"cbse":false},
+  {"id":"d7","name":"Nurse White Coat (Full Sleeve)","cat":"coats","grade":"","price":899,"mrp":1149,"gender":"girl","desc":"Classic white nurse coat · 3 pockets · hospital use","tags":[],"regions":[],"cbse":false},
+  {"id":"d8","name":"Medical Student Lab Coat (Mid-Thigh)","cat":"coats","grade":"","price":749,"mrp":949,"gender":"unisex","desc":"Lighter mid-thigh length · clinical postings","tags":["kit"],"regions":[],"cbse":false}
 ]
