@@ -31,8 +31,9 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
 
   const girls = list.filter((p) => p.cat === "uniforms" && p.gender === "girl");
-  const rest = list.filter((p) => !(p.cat === "uniforms" && p.gender === "girl"));
-  const showGirlsSection = girls.length > 0 && (cat === "all" || cat === "uniforms") && (gender === "all" || gender === "girl");
+  const boys = list.filter((p) => p.cat === "uniforms" && p.gender === "boy");
+  const rest = list.filter((p) => !(p.cat === "uniforms" && (p.gender === "girl" || p.gender === "boy")));
+  const showUniformSections = (cat === "all" || cat === "uniforms") && gender === "all";
 
   const selectClass = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800";
 
@@ -77,20 +78,27 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         <button type="submit" className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">Filter</button>
       </form>
 
-      {showGirlsSection && (
+      {showUniformSections && (girls.length > 0 || boys.length > 0) && (
         <nav className="mb-8 flex flex-wrap gap-2">
-          <Link href="#girls-uniforms" className="rounded-full bg-pink-50 px-4 py-1.5 text-sm font-semibold text-pink-800 hover:bg-pink-100">
-            Girls uniforms ({girls.length})
-          </Link>
+          {girls.length > 0 && (
+            <Link href="#girls-uniforms" className="rounded-full bg-pink-50 px-4 py-1.5 text-sm font-semibold text-pink-800 hover:bg-pink-100">
+              Girls uniforms ({girls.length})
+            </Link>
+          )}
+          {boys.length > 0 && (
+            <Link href="#boys-uniforms" className="rounded-full bg-sky-50 px-4 py-1.5 text-sm font-semibold text-sky-800 hover:bg-sky-100">
+              Boys uniforms ({boys.length})
+            </Link>
+          )}
           {rest.length > 0 && (
-            <Link href="#more-school" className="rounded-full bg-sky-50 px-4 py-1.5 text-sm font-semibold text-sky-800 hover:bg-sky-100">
+            <Link href="#more-school" className="rounded-full bg-slate-100 px-4 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-200">
               More school items ({rest.length})
             </Link>
           )}
         </nav>
       )}
 
-      {showGirlsSection && (
+      {showUniformSections && girls.length > 0 && (
         <section id="girls-uniforms" className="mb-12 scroll-mt-24">
           <div className="mb-5 flex items-end justify-between gap-4 border-b border-pink-100 pb-3">
             <div>
@@ -107,17 +115,34 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         </section>
       )}
 
+      {showUniformSections && boys.length > 0 && (
+        <section id="boys-uniforms" className="mb-12 scroll-mt-24">
+          <div className="mb-5 flex items-end justify-between gap-4 border-b border-sky-100 pb-3">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900">Boys uniforms</h2>
+              <p className="text-sm text-slate-500">Shirts, shorts, trousers and sets</p>
+            </div>
+            <span className="text-sm text-slate-400">{boys.length} styles</span>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {boys.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
+
       <section id="more-school" className="scroll-mt-24">
-        {showGirlsSection && rest.length > 0 && (
+        {showUniformSections && rest.length > 0 && (
           <div className="mb-5 flex items-end justify-between gap-4 border-b border-slate-200 pb-3">
             <div>
               <h2 className="text-2xl font-bold text-slate-900">More school items</h2>
-              <p className="text-sm text-slate-500">Boys uniforms, bags, books and more</p>
+              <p className="text-sm text-slate-500">Unisex uniforms, bags, books and more</p>
             </div>
           </div>
         )}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {(showGirlsSection ? rest : list).map((p) => (
+          {(showUniformSections ? rest : list).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
