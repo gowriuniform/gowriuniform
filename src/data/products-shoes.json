@@ -1,0 +1,14 @@
+[
+  {"id":"sh1","name":"Boys Black Formal School Shoes","cat":"shoes","grade":"all","price":699,"mrp":899,"gender":"boy","desc":"Lace-up black leather look · daily school wear · sizes 1–10","tags":["kit","new"],"regions":[],"cbse":true},
+  {"id":"sh2","name":"Girls Black Formal School Shoes","cat":"shoes","grade":"all","price":699,"mrp":899,"gender":"girl","desc":"Lace-up black · school standard · sizes 1–10","tags":["kit","new"],"regions":[],"cbse":true},
+  {"id":"sh3","name":"Girls Black Buckle School Shoes","cat":"shoes","grade":"3-5","price":649,"mrp":849,"gender":"girl","desc":"Mary Jane buckle · primary · easy wear","tags":["new"],"regions":[],"cbse":true},
+  {"id":"sh4","name":"Boys Black Velcro School Shoes","cat":"shoes","grade":"3-5","price":649,"mrp":849,"gender":"boy","desc":"Velcro closure · Class 3–5 · easy for younger kids","tags":["new"],"regions":[],"cbse":true},
+  {"id":"sh5","name":"White PT / Sports Shoes (Unisex)","cat":"shoes","grade":"all","price":599,"mrp":799,"gender":"unisex","desc":"White canvas/sports · PE and sports day","tags":["kit"],"regions":[],"cbse":true},
+  {"id":"sh6","name":"Boys White Sports Shoes","cat":"shoes","grade":"all","price":649,"mrp":849,"gender":"boy","desc":"White lace-up · PT and games · cushioned sole","tags":["new"],"regions":[],"cbse":true},
+  {"id":"sh7","name":"Girls White Sports Shoes","cat":"shoes","grade":"all","price":649,"mrp":849,"gender":"girl","desc":"White lace-up · PT and sports day","tags":["new"],"regions":[],"cbse":true},
+  {"id":"sh8","name":"Navy Canvas Sports Shoes","cat":"shoes","grade":"all","price":549,"mrp":749,"gender":"unisex","desc":"Navy canvas · house sports · lightweight","tags":[],"regions":[],"cbse":true},
+  {"id":"sh9","name":"Black Sports Shoes (Running)","cat":"shoes","grade":"all","price":799,"mrp":999,"gender":"unisex","desc":"Cushioned running style · PE and practice","tags":["new"],"regions":[],"cbse":false},
+  {"id":"sh10","name":"Boys Black Leather School Shoes (Premium)","cat":"shoes","grade":"9-12","price":999,"mrp":1299,"gender":"boy","desc":"Senior formal · better finish · Class 9–12","tags":[],"regions":[],"cbse":true},
+  {"id":"sh11","name":"Girls Black Leather School Shoes (Premium)","cat":"shoes","grade":"9-12","price":999,"mrp":1299,"gender":"girl","desc":"Senior formal · better finish · Class 9–12","tags":[],"regions":[],"cbse":true},
+  {"id":"sh12","name":"School Shoe Insoles (Pair)","cat":"shoes","grade":"all","price":149,"mrp":199,"gender":"unisex","desc":"Soft foam insoles · extra comfort","tags":[],"regions":[],"cbse":false}
+]
