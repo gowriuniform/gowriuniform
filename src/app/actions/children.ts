@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { FormState } from "./profile";
 
+export type { FormState };
+
 export async function addChild(
   _prev: FormState,
   formData: FormData
@@ -80,7 +82,6 @@ export async function updateChild(
 
   if (error) return { error: error.message };
 
-  // Record size history if sizes changed
   const shirt = String(formData.get("shirtSize") || "").trim() || null;
   const bottom = String(formData.get("bottomSize") || "").trim() || null;
   if (shirt || bottom) {
