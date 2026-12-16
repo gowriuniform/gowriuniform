@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pkg-primary",
+    "name": "Primary Complete Kit",
+    "grade": "3-5",
+    "price": 1899,
+    "mrp": 2499,
+    "desc": "Uniform set + school bag + shoes + socks",
+    "includes": ["White shirt + Navy lower", "Primary school bag", "Black school shoes", "White socks (2 pairs)"],
+    "cbse": true
+  },
+  {
+    "id": "pkg-middle",
+    "name": "Middle School Complete Kit",
+    "grade": "6-8",
+    "price": 2299,
+    "mrp": 2899,
+    "desc": "Uniform + bag + shoes + belt",
+    "includes": ["White shirt + Grey trouser", "Middle school bag", "Black school shoes", "Belt"],
+    "cbse": true
+  },
+  {
+    "id": "pkg-senior",
+    "name": "Senior School Complete Kit",
+    "grade": "9-12",
+    "price": 2699,
+    "mrp": 3399,
+    "desc": "Uniform + backpack + shoes + tie",
+    "includes": ["White shirt + Navy trouser", "Senior backpack", "Black formal shoes", "School tie"],
+    "cbse": true
+  },
+  {
+    "id": "pkg-uniform-bag",
+    "name": "Uniform + Bag Combo",
+    "grade": "all",
+    "price": 1499,
+    "mrp": 1899,
+    "desc": "Daily uniform set with matching bag",
+    "includes": ["Shirt + Lower/Trouser", "School bag"],
+    "cbse": true
+  },
+  {
+    "id": "pkg-uniform-shoes",
+    "name": "Uniform + Shoes Combo",
+    "grade": "all",
+    "price": 1399,
+    "mrp": 1799,
+    "desc": "Uniform set with school shoes",
+    "includes": ["Shirt + Lower/Trouser", "Black school shoes", "Socks"],
+    "cbse": true
+  },
+  {
+    "id": "pkg-books-class6",
+    "name": "Class 6 Full Book + Stationery Pack",
+    "grade": "6-8",
+    "price": 799,
+    "mrp": 999,
+    "desc": "NCERT books + notebooks + geometry box",
+    "includes": ["Class 6 NCERT set", "Notebook set", "Geometry box"],
+    "cbse": true
+  },
+  {
+    "id": "pkg-books-class10",
+    "name": "Class 10 Board Exam Pack",
+    "grade": "9-12",
+    "price": 899,
+    "mrp": 1149,
+    "desc": "NCERT books + exam pads + calculator",
+    "includes": ["Class 10 NCERT set", "Exam pad pack", "Scientific calculator"],
+    "cbse": true
+  }
+]
