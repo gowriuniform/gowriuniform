@@ -2,20 +2,20 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { createRazorpayOrder, verifyRazorpayPayment, type CheckoutItem } from "@/app/actions/razorpay";
+import { createCashfreeOrder, verifyCashfreeOrder, type CheckoutItem } from "@/app/actions/cashfree";
 import { clearCart } from "@/lib/cart";
 
 declare global {
   interface Window {
-    Razorpay: any;
+    Cashfree: any;
   }
 }
 
-function loadRazorpay(): Promise<boolean> {
+function loadCashfree(): Promise<boolean> {
   return new Promise((resolve) => {
-    if (window.Razorpay) return resolve(true);
+    if (window.Cashfree) return resolve(true);
     const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.src = "https://sdk.cashfree.com/js/v3/cashfree.js";
     script.onload = () => resolve(true);
     script.onerror = () => resolve(false);
     document.body.appendChild(script);
@@ -30,54 +30,51 @@ export function CheckoutButton({ items, total }: { items: CheckoutItem[]; total:
   async function pay() {
     setLoading(true);
     setError("");
-    const loaded = await loadRazorpay();
+    const loaded = await loadCashfree();
     if (!loaded) {
-      setError("Could not load Razorpay.");
+      setError("Could not load Cashfree.");
       setLoading(false);
       return;
     }
 
-    const res = await createRazorpayOrder(items);
+    const res = await createCashfreeOrder(items);
     if ("error" in res && res.error) {
       setError(res.error);
       setLoading(false);
       return;
     }
-    if (!("razorpayOrderId" in res)) {
+    if (!("paymentSessionId" in res)) {
       setError("Unexpected response.");
       setLoading(false);
       return;
     }
 
-    const options = {
-      key: res.keyId,
-      amount: res.amount,
-      currency: res.currency,
-      name: "Gowri Uniforms",
-      description: "School uniforms & more",
-      order_id: res.razorpayOrderId,
-      prefill: res.prefill,
-      theme: { color: "#0f766e" },
-      handler: async (response: any) => {
-        const verify = await verifyRazorpayPayment({
-          ...response,
-          orderId: res.orderId,
-        });
-        if (verify.ok) {
-          clearCart();
-          router.push("/account/orders?success=1");
-        } else {
-          setError(verify.error || "Verification failed.");
-        }
-        setLoading(false);
-      },
-      modal: {
-        ondismiss: () => setLoading(false),
-      },
-    };
+    const cashfree = window.Cashfree({
+      mode: res.mode === "production" ? "production" : "sandbox",
+    });
 
-    const rzp = new window.Razorpay(options);
-    rzp.open();
+    cashfree.checkout({
+      paymentSessionId: res.paymentSessionId,
+      redirectTarget: "_modal",
+    }).then(async (result: any) => {
+      if (result.error) {
+        setError(result.error.message || "Payment cancelled.");
+        setLoading(false);
+        return;
+      }
+      // Verify on server
+      const verify = await verifyCashfreeOrder(res.cashfreeOrderId, res.dbOrderId);
+      if (verify.ok) {
+        clearCart();
+        router.push("/account/orders?success=1");
+      } else {
+        setError(verify.error || "Verification failed.");
+      }
+      setLoading(false);
+    }).catch(() => {
+      setError("Checkout failed.");
+      setLoading(false);
+    });
   }
 
   return (
