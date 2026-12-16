@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { PRODUCTS } from "@/lib/products";
 
-type SearchParams = Promise<{ cat?: string; grade?: string; region?: string; q?: string }>;
+type SearchParams = Promise<{ cat?: string; grade?: string; region?: string; gender?: string; q?: string }>;
 
 export const metadata = {
   title: "School Shop",
@@ -13,6 +14,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   const cat = sp.cat || "all";
   const grade = sp.grade || "all";
   const region = sp.region || "all";
+  const gender = sp.gender || "all";
   const q = (sp.q || "").toLowerCase();
 
   let list = PRODUCTS.filter((p) => ["uniforms", "bags", "books", "calculators"].includes(p.cat));
@@ -25,7 +27,12 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
       return rs.includes(region) || rs.includes("pan");
     });
   }
+  if (gender !== "all") list = list.filter((p) => p.gender === gender || p.gender === "unisex");
   if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+
+  const girls = list.filter((p) => p.cat === "uniforms" && p.gender === "girl");
+  const rest = list.filter((p) => !(p.cat === "uniforms" && p.gender === "girl"));
+  const showGirlsSection = girls.length > 0 && (cat === "all" || cat === "uniforms") && (gender === "all" || gender === "girl");
 
   const selectClass = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800";
 
@@ -36,13 +43,20 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
       <div className="mb-6 mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
         <strong>Parents can buy anywhere.</strong> CBSE and state rules protect your choice of vendor.
       </div>
-      <form className="mb-8 flex flex-wrap gap-3" method="get">
+
+      <form className="mb-6 flex flex-wrap gap-3" method="get">
         <select name="cat" defaultValue={cat} className={selectClass}>
           <option value="all">All categories</option>
           <option value="uniforms">Uniforms</option>
           <option value="bags">School Bags</option>
           <option value="books">Books & Stationery</option>
           <option value="calculators">Calculators</option>
+        </select>
+        <select name="gender" defaultValue={gender} className={selectClass}>
+          <option value="all">All</option>
+          <option value="girl">Girls</option>
+          <option value="boy">Boys</option>
+          <option value="unisex">Unisex</option>
         </select>
         <select name="grade" defaultValue={grade} className={selectClass}>
           <option value="all">All grades</option>
@@ -62,11 +76,55 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         <input type="search" name="q" defaultValue={sp.q || ""} placeholder="Search…" className={`${selectClass} min-w-[160px] flex-1`} />
         <button type="submit" className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">Filter</button>
       </form>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {list.map((p) => (
-          <ProductCard key={p.id} product={p} />
-        ))}
-      </div>
+
+      {showGirlsSection && (
+        <nav className="mb-8 flex flex-wrap gap-2">
+          <Link href="#girls-uniforms" className="rounded-full bg-pink-50 px-4 py-1.5 text-sm font-semibold text-pink-800 hover:bg-pink-100">
+            Girls uniforms ({girls.length})
+          </Link>
+          {rest.length > 0 && (
+            <Link href="#more-school" className="rounded-full bg-sky-50 px-4 py-1.5 text-sm font-semibold text-sky-800 hover:bg-sky-100">
+              More school items ({rest.length})
+            </Link>
+          )}
+        </nav>
+      )}
+
+      {showGirlsSection && (
+        <section id="girls-uniforms" className="mb-12 scroll-mt-24">
+          <div className="mb-5 flex items-end justify-between gap-4 border-b border-pink-100 pb-3">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900">Girls uniforms</h2>
+              <p className="text-sm text-slate-500">Pinafores, skirts, salwar sets and dresses</p>
+            </div>
+            <span className="text-sm text-slate-400">{girls.length} styles</span>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {girls.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section id="more-school" className="scroll-mt-24">
+        {showGirlsSection && rest.length > 0 && (
+          <div className="mb-5 flex items-end justify-between gap-4 border-b border-slate-200 pb-3">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900">More school items</h2>
+              <p className="text-sm text-slate-500">Boys uniforms, bags, books and more</p>
+            </div>
+          </div>
+        )}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {(showGirlsSection ? rest : list).map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+        {list.length === 0 && (
+          <p className="py-12 text-center text-slate-500">No products match these filters.</p>
+        )}
+      </section>
     </div>
   );
 }
