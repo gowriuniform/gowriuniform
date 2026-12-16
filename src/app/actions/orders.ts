@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { FormState } from "./profile";
 
+export type { FormState };
+
 export async function reorder(
   _prev: FormState,
   formData: FormData
@@ -15,7 +17,6 @@ export async function reorder(
   const orderId = String(formData.get("orderId") || "");
   if (!orderId) return { error: "Missing order." };
 
-  // Fetch original order items
   const { data: items, error: fetchErr } = await supabase
     .from("order_items")
     .select("product_id, product_name, size, qty, unit_price_inr, child_id")
@@ -23,7 +24,6 @@ export async function reorder(
 
   if (fetchErr || !items?.length) return { error: "Could not load original order." };
 
-  // Create new order
   const total = items.reduce((sum, i) => sum + i.unit_price_inr * i.qty, 0);
   const { data: newOrder, error: orderErr } = await supabase
     .from("orders")
