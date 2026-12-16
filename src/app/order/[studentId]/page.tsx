@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { ParentOrderForm } from "./ParentOrderForm";
 
 type Params = Promise<{ studentId: string }>;
 
 export default async function ParentOrderPage({ params }: { params: Params }) {
   const { studentId } = await params;
-  const supabase = await createClient();
+  const admin = createAdminClient();
 
-  const { data: student } = await supabase
+  const { data: student } = await admin
     .from("students")
     .select("id, name, class_name, section, shirt_size, bottom_size, school_id, schools(name)")
     .eq("id", studentId)
