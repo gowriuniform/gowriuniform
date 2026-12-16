@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       </p>
       <div className="grid gap-10 lg:grid-cols-2">
         <div className="flex aspect-square items-center justify-center rounded-3xl bg-gradient-to-br from-slate-100 to-slate-200 text-7xl">
-          {product.cat === "bags" ? "\ud83c\udfe0" : product.cat === "scrubs" || product.cat === "coats" ? "\ud83e\ude7a" : "\ud83d\udc55"}
+          {product.cat === "bags" ? "🎒" : product.cat === "scrubs" || product.cat === "coats" ? "🩺" : "👕"}
         </div>
         <div>
           <div className="mb-3 flex flex-wrap gap-2">
