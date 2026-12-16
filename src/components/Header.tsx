@@ -3,6 +3,7 @@ import Link from "next/link";
 const links = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
+  { href: "/packages", label: "Packages" },
   { href: "/medical", label: "Medical" },
   { href: "/schools", label: "Schools" },
   { href: "/size-guide", label: "Size guide" },
