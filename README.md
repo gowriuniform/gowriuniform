@@ -1,38 +1,48 @@
-# Gowri Uniforms & Workwear
+# Gowri Uniforms (Next.js)
 
-School uniforms, bags, books, calculators (Grades 3–12) plus nursing scrubs and doctor coats — built for Indian parents and schools.
+Multi-page website for **Gowri Uniforms & Workwear** — school uniforms (Grades 3–12), bags, books, calculators, nursing scrubs and doctor coats for India.
 
-## Open the site
+## Stack
 
-1. Download or clone this repo
-2. Open `index.html` in Chrome, Edge, Safari, or Firefox  
-   (double-click works — no build step)
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS 4**
+- React 19
 
-Or drag `index.html` onto a browser tab.
+## Routes
 
-## Features
+| Path | Page |
+|------|------|
+| `/` | Home + popular products |
+| `/shop` | Catalog with category, grade, region filters |
+| `/shop/[slug]` | Product detail + sizes |
+| `/medical` | Scrubs & doctor coats |
+| `/schools` | School finder + kits + winter tips |
+| `/size-guide` | Indian numeric size charts |
+| `/cart` | Cart placeholder (checkout next) |
 
-- **Shop** — uniforms, bags, books, calculators with category, grade, and **region** filters
-- **Region tags** — Pan-India, North, South, West/Maharashtra, East/Bengal, Hills
-- **CBSE badge** — "Fits most CBSE private schools" on generic white/grey/navy styles
-- **School finder** — type a school name for typical kit + winter tips (North/hills)
-- **Indian size guide** — chest-based numeric sizes with auto-suggest and how-to-measure
-- **Family profile** — multiple children, saved sizes
-- **Cart & checkout** — localStorage demo (no backend required)
-- **Medical workwear** — scrubs and doctor coats
-- **Trust line** — parents can buy anywhere (CBSE / state rules)
+## Run locally
 
-## Product highlights
+```bash
+npm install
+npm run dev
+```
 
-- KV-style navy lower, check shirts, salwar-kameez sets
-- Bottle-green DPS-style blazer, grey wool winter trousers
-- Maharashtra sky-blue state-style set
-- Bengal brown check set
-- Socks, belt/tie, tracksuit, sweater
+Open [http://localhost:3000](http://localhost:3000).
 
-## Live demo note
+## Data
 
-All data is stored in the browser (`localStorage`). For production, host on Netlify/Vercel and add a database + Razorpay (or similar).
+- `src/lib/products.ts` — full catalog (region tags, CBSE flags)
+- `src/lib/schools.ts` — school finder entries
+- `src/lib/size.ts` — Indian chest-based size chart + recommend helper
+
+## Next steps
+
+1. Cart context + localStorage or server session  
+2. Auth (parents + school admin)  
+3. School CSV student import  
+4. Razorpay checkout  
+5. Deploy on Vercel  
 
 ## License
 
