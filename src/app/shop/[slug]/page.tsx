@@ -4,6 +4,7 @@ import { findBySlug, PRODUCTS, productSlug } from "@/lib/products";
 import { formatINR, REGION_LABEL } from "@/lib/format";
 import { SCHOOL_SIZE_CHART, MED_SIZE_CHART } from "@/lib/size";
 import { AddToCart } from "@/components/AddToCart";
+import { getStockForProduct } from "@/lib/inventory";
 
 type Params = Promise<{ slug: string }>;
 
@@ -23,6 +24,8 @@ export default async function ProductPage({ params }: { params: Params }) {
   const product = findBySlug(slug);
   if (!product) notFound();
 
+  const stock = await getStockForProduct(product.id);
+
   const needsSize = ["uniforms", "scrubs", "coats"].includes(product.cat);
   const sizes = needsSize
     ? product.cat === "uniforms"
@@ -37,7 +40,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       </p>
       <div className="grid gap-10 lg:grid-cols-2">
         <div className="flex aspect-square items-center justify-center rounded-3xl bg-gradient-to-br from-slate-100 to-slate-200 text-7xl">
-          {product.cat === "bags" ? "🎒" : product.cat === "scrubs" || product.cat === "coats" ? "🩺" : "👕"}
+          {product.cat === "bags" ? "\ud83c\udfe0" : product.cat === "scrubs" || product.cat === "coats" ? "\ud83e\ude7a" : "\ud83d\udc55"}
         </div>
         <div>
           <div className="mb-3 flex flex-wrap gap-2">
@@ -62,6 +65,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               name={product.name}
               price={product.price}
               sizes={sizes}
+              stock={stock}
             />
           </div>
           <p className="mt-4 text-xs text-slate-500">
