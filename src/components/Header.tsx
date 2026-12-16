@@ -2,30 +2,30 @@ import Link from "next/link";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/shop", label: "Shop" },
+  { href: "/shop", label: "School uniforms" },
   { href: "/packages", label: "Packages" },
-  { href: "/medical", label: "Medical" },
-  { href: "/schools", label: "Schools" },
+  { href: "/medical", label: "Medical workwear" },
+  { href: "/schools", label: "Find your school" },
   { href: "/size-guide", label: "Size guide" },
   { href: "/cart", label: "Cart" },
   { href: "/login", label: "Login" },
-  { href: "/school-admin", label: "School" },
-  { href: "/admin/inventory", label: "Inventory" },
 ];
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 bg-white shadow-sm">
+      <div className="h-1.5 bg-gradient-to-r from-sky-400 via-amber-300 to-orange-400" />
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3">
-        <Link href="/" className="text-lg font-bold tracking-tight text-slate-900">
-          Gowri <span className="text-teal-700">Uniforms</span>
+        <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sky-600 text-sm font-bold text-white">G</span>
+          Gowri <span className="text-orange-500">Uniforms</span>
         </Link>
         <nav className="flex flex-1 flex-wrap gap-1 text-sm font-medium text-slate-600">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-lg px-3 py-1.5 hover:bg-slate-100 hover:text-slate-900"
+              className="rounded-lg px-3 py-1.5 hover:bg-sky-50 hover:text-sky-800"
             >
               {l.label}
             </Link>
