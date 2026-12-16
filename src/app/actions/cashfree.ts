@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { notify, orderConfirmationText } from "@/lib/notifications";
 
 export type CheckoutItem = {
   productId: string;
@@ -13,7 +14,7 @@ export type CheckoutItem = {
 
 const APP_ID = process.env.CASHFREE_APP_ID;
 const SECRET = process.env.CASHFREE_SECRET_KEY;
-const MODE = process.env.CASHFREE_MODE || "sandbox"; // sandbox | production
+const MODE = process.env.CASHFREE_MODE || "sandbox";
 const BASE = MODE === "production"
   ? "https://api.cashfree.com/pg"
   : "https://sandbox.cashfree.com/pg";
@@ -29,7 +30,6 @@ export async function createCashfreeOrder(items: CheckoutItem[], shippingAddress
   const totalInr = items.reduce((s, i) => s + i.price * i.qty, 0);
   const orderId = `gowri_${Date.now()}`;
 
-  // Save pending order in Supabase
   const { data: order, error: orderErr } = await supabase
     .from("orders")
     .insert({
@@ -75,16 +75,12 @@ export async function createCashfreeOrder(items: CheckoutItem[], shippingAddress
         customer_email: user.email,
         customer_phone: "9999999999",
       },
-      order_meta: {
-        return_url: returnUrl,
-      },
+      order_meta: { return_url: returnUrl },
     }),
   });
 
   const data = await res.json();
-  if (!res.ok) {
-    return { error: data.message || "Cashfree order failed." };
-  }
+  if (!res.ok) return { error: data.message || "Cashfree order failed." };
 
   return {
     paymentSessionId: data.payment_session_id,
@@ -116,13 +112,38 @@ export async function verifyCashfreeOrder(cashfreeOrderId: string, dbOrderId: st
 
   const { error } = await supabase
     .from("orders")
-    .update({
-      status: "paid",
-      notes: `Cashfree ${cashfreeOrderId} paid`,
-    })
+    .update({ status: "paid", notes: `Cashfree ${cashfreeOrderId} paid` })
     .eq("id", dbOrderId)
     .eq("user_id", user.id);
 
   if (error) return { error: error.message };
+
+  // Notify parent
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("full_name, phone")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  const { data: items } = await supabase
+    .from("order_items")
+    .select("product_name, size, qty")
+    .eq("order_id", dbOrderId);
+
+  const itemLines = items?.map((i) => `${i.product_name}${i.size ? ` (${i.size})` : ""} × ${i.qty}`) || [];
+  const total = data.order_amount || 0;
+
+  notify({
+    toEmail: user.email,
+    toPhone: profile?.phone,
+    subject: "Order confirmed — Gowri Uniforms",
+    text: orderConfirmationText({
+      name: profile?.full_name,
+      orderId: dbOrderId,
+      total,
+      items: itemLines,
+    }),
+  }).catch((e) => console.error("[notify]", e));
+
   return { ok: true };
 }
