@@ -6,7 +6,7 @@ type SearchParams = Promise<{ cat?: string; grade?: string; region?: string; gen
 
 export const metadata = {
   title: "School Shop",
-  description: "Uniforms, bags, books and calculators for grades 3–12 with region and CBSE filters.",
+  description: "Uniforms, bags, books, supplies and calculators for grades 3–12 with region and CBSE filters.",
 };
 
 export default async function ShopPage({ searchParams }: { searchParams: SearchParams }) {
@@ -17,7 +17,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   const gender = sp.gender || "all";
   const q = (sp.q || "").toLowerCase();
 
-  let list = PRODUCTS.filter((p) => ["uniforms", "bags", "books", "calculators"].includes(p.cat));
+  let list = PRODUCTS.filter((p) => ["uniforms", "bags", "books", "calculators", "supplies"].includes(p.cat));
   if (cat !== "all") list = list.filter((p) => p.cat === cat);
   if (grade !== "all") list = list.filter((p) => p.grade === "all" || p.grade === grade);
   if (region !== "all") {
@@ -32,15 +32,17 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
 
   const girls = list.filter((p) => p.cat === "uniforms" && p.gender === "girl");
   const boys = list.filter((p) => p.cat === "uniforms" && p.gender === "boy");
-  const rest = list.filter((p) => !(p.cat === "uniforms" && (p.gender === "girl" || p.gender === "boy")));
+  const supplies = list.filter((p) => p.cat === "supplies");
+  const rest = list.filter((p) => p.cat !== "supplies" && !(p.cat === "uniforms" && (p.gender === "girl" || p.gender === "boy")));
   const showUniformSections = (cat === "all" || cat === "uniforms") && gender === "all";
+  const showSupplies = supplies.length > 0 && (cat === "all" || cat === "supplies");
 
   const selectClass = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-3xl font-bold text-slate-900">School Shop</h1>
-      <p className="mt-1 text-slate-600">Uniforms, bags, books & calculators for grades 3–12</p>
+      <p className="mt-1 text-slate-600">Uniforms, bags, books, supplies & calculators for grades 3–12</p>
       <div className="mb-6 mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
         <strong>Parents can buy anywhere.</strong> CBSE and state rules protect your choice of vendor.
       </div>
@@ -49,6 +51,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         <select name="cat" defaultValue={cat} className={selectClass}>
           <option value="all">All categories</option>
           <option value="uniforms">Uniforms</option>
+          <option value="supplies">School supplies</option>
           <option value="bags">School Bags</option>
           <option value="books">Books & Stationery</option>
           <option value="calculators">Calculators</option>
@@ -78,19 +81,24 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         <button type="submit" className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">Filter</button>
       </form>
 
-      {showUniformSections && (girls.length > 0 || boys.length > 0) && (
+      {(showUniformSections || showSupplies) && (
         <nav className="mb-8 flex flex-wrap gap-2">
-          {girls.length > 0 && (
+          {showUniformSections && girls.length > 0 && (
             <Link href="#girls-uniforms" className="rounded-full bg-pink-50 px-4 py-1.5 text-sm font-semibold text-pink-800 hover:bg-pink-100">
               Girls uniforms ({girls.length})
             </Link>
           )}
-          {boys.length > 0 && (
+          {showUniformSections && boys.length > 0 && (
             <Link href="#boys-uniforms" className="rounded-full bg-sky-50 px-4 py-1.5 text-sm font-semibold text-sky-800 hover:bg-sky-100">
               Boys uniforms ({boys.length})
             </Link>
           )}
-          {rest.length > 0 && (
+          {showSupplies && (
+            <Link href="#supplies" className="rounded-full bg-amber-50 px-4 py-1.5 text-sm font-semibold text-amber-800 hover:bg-amber-100">
+              School supplies ({supplies.length})
+            </Link>
+          )}
+          {showUniformSections && rest.length > 0 && (
             <Link href="#more-school" className="rounded-full bg-slate-100 px-4 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-200">
               More school items ({rest.length})
             </Link>
@@ -132,6 +140,23 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         </section>
       )}
 
+      {showSupplies && (
+        <section id="supplies" className="mb-12 scroll-mt-24">
+          <div className="mb-5 flex items-end justify-between gap-4 border-b border-amber-100 pb-3">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900">School supplies</h2>
+              <p className="text-sm text-slate-500">Pencils, crayons, bottles, tiffins and more</p>
+            </div>
+            <span className="text-sm text-slate-400">{supplies.length} items</span>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {supplies.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
+
       <section id="more-school" className="scroll-mt-24">
         {showUniformSections && rest.length > 0 && (
           <div className="mb-5 flex items-end justify-between gap-4 border-b border-slate-200 pb-3">
@@ -142,7 +167,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
           </div>
         )}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {(showUniformSections ? rest : list).map((p) => (
+          {(showUniformSections || showSupplies ? rest : list).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>

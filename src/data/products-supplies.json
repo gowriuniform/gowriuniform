@@ -1,0 +1,22 @@
+[
+  {"id":"sp1","name":"HB Pencil Pack (10 pcs)","cat":"supplies","grade":"all","price":49,"mrp":79,"gender":"unisex","desc":"School HB pencils · smooth writing · Class 3–12","tags":["kit"],"regions":[],"cbse":false},
+  {"id":"sp2","name":"Eraser + Sharpener Pack","cat":"supplies","grade":"all","price":39,"mrp":59,"gender":"unisex","desc":"Dust-free eraser + metal sharpener","tags":[],"regions":[],"cbse":false},
+  {"id":"sp3","name":"Colour Pencil Set (12 colours)","cat":"supplies","grade":"3-5","price":99,"mrp":149,"gender":"unisex","desc":"Soft lead · art & craft · primary","tags":["new"],"regions":[],"cbse":false},
+  {"id":"sp4","name":"Crayon Set (24 colours)","cat":"supplies","grade":"3-5","price":129,"mrp":179,"gender":"unisex","desc":"Non-toxic wax crayons · Class 3–5","tags":["kit"],"regions":[],"cbse":false},
+  {"id":"sp5","name":"Sketch Pen / Marker Set (12)","cat":"supplies","grade":"all","price":99,"mrp":149,"gender":"unisex","desc":"Water-based sketch pens · projects & maps","tags":[],"regions":[],"cbse":false},
+  {"id":"sp6","name":"Ball Pen Set (10 blue)","cat":"supplies","grade":"all","price":79,"mrp":119,"gender":"unisex","desc":"Smooth ball pens · daily school writing","tags":[],"regions":[],"cbse":false},
+  {"id":"sp7","name":"Gel Pen Set (6 colours)","cat":"supplies","grade":"6-8","price":149,"mrp":199,"gender":"unisex","desc":"Bright gel inks · notes & projects","tags":["new"],"regions":[],"cbse":false},
+  {"id":"sp8","name":"Highlighter Set (5 colours)","cat":"supplies","grade":"9-12","price":99,"mrp":149,"gender":"unisex","desc":"Pastel highlighters · exam revision","tags":[],"regions":[],"cbse":false},
+  {"id":"sp9","name":"Plastic Scale / Ruler Set","cat":"supplies","grade":"all","price":49,"mrp":79,"gender":"unisex","desc":"15 cm + 30 cm scales · geometry","tags":[],"regions":[],"cbse":false},
+  {"id":"sp10","name":"Glue Stick (2 pcs)","cat":"supplies","grade":"all","price":59,"mrp":89,"gender":"unisex","desc":"Non-toxic glue sticks · projects","tags":[],"regions":[],"cbse":false},
+  {"id":"sp11","name":"Kids Safety Scissors","cat":"supplies","grade":"3-5","price":69,"mrp":99,"gender":"unisex","desc":"Rounded tip · primary craft","tags":[],"regions":[],"cbse":false},
+  {"id":"sp12","name":"Pencil Box (Hard Case)","cat":"supplies","grade":"all","price":149,"mrp":199,"gender":"unisex","desc":"Two compartments · durable hard case","tags":["kit"],"regions":[],"cbse":false},
+  {"id":"sp13","name":"Canvas Pencil Pouch","cat":"supplies","grade":"all","price":199,"mrp":279,"gender":"unisex","desc":"Soft pouch · multiple compartments","tags":["new"],"regions":[],"cbse":false},
+  {"id":"sp14","name":"Drawing Book (A4, 40 pages)","cat":"supplies","grade":"3-5","price":49,"mrp":69,"gender":"unisex","desc":"Thick paper · art class","tags":[],"regions":[],"cbse":false},
+  {"id":"sp15","name":"Kids Water Bottle (Stainless, 500 ml)","cat":"supplies","grade":"all","price":399,"mrp":549,"gender":"unisex","desc":"Leak-proof sipper · school bottle","tags":["new","kit"],"regions":[],"cbse":false},
+  {"id":"sp16","name":"Kids Lunch Box / Tiffin (2 containers)","cat":"supplies","grade":"all","price":349,"mrp":499,"gender":"unisex","desc":"Steel inner containers · microwave-safe lid","tags":["kit"],"regions":[],"cbse":false},
+  {"id":"sp17","name":"Sticky Notes + Index Tabs","cat":"supplies","grade":"9-12","price":79,"mrp":119,"gender":"unisex","desc":"Colour sticky notes · revision aids","tags":[],"regions":[],"cbse":false},
+  {"id":"sp18","name":"Whiteboard Marker + Duster Set","cat":"supplies","grade":"all","price":89,"mrp":129,"gender":"unisex","desc":"2 markers + small duster · practice board","tags":[],"regions":[],"cbse":false},
+  {"id":"sp19","name":"Primary Stationery Combo Kit","cat":"supplies","grade":"3-5","price":299,"mrp":399,"gender":"unisex","desc":"Pencils, eraser, crayons, scale, sharpener","tags":["kit","sale"],"regions":[],"cbse":false},
+  {"id":"sp20","name":"Exam Stationery Kit","cat":"supplies","grade":"9-12","price":199,"mrp":279,"gender":"unisex","desc":"Pens, pencils, eraser, scale · board exam ready","tags":["kit"],"regions":[],"cbse":false}
+]

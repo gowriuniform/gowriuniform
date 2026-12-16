@@ -1,6 +1,7 @@
 import uniformsA from "@/data/products-uniforms-a.json";
 import uniformsB from "@/data/products-uniforms-b.json";
 import other from "@/data/products-other.json";
+import supplies from "@/data/products-supplies.json";
 
 export type Product = {
   id: string;
@@ -16,7 +17,7 @@ export type Product = {
   cbse?: boolean;
 };
 
-export const PRODUCTS = [...uniformsA, ...uniformsB, ...other] as Product[];
+export const PRODUCTS = [...uniformsA, ...uniformsB, ...other, ...supplies] as Product[];
 
 export function productById(id: string) {
   return PRODUCTS.find((p) => p.id === id);
