@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { notify } from "@/lib/notifications";
 
 export async function updateStudentSize(formData: FormData) {
   const supabase = await createClient();
@@ -42,7 +43,7 @@ export async function createBulkOrder(formData: FormData) {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("school_id")
+    .select("school_id, full_name, phone")
     .eq("id", user.id)
     .maybeSingle();
   if (!profile?.school_id) return { error: "No school." };
@@ -92,6 +93,14 @@ export async function createBulkOrder(formData: FormData) {
   }));
 
   await supabase.from("order_items").insert(items);
+
+  notify({
+    toEmail: user.email,
+    toPhone: profile.phone,
+    subject: "Bulk order created — Gowri Uniforms",
+    text: `Hi ${profile.full_name || "there"},\n\nA bulk order has been created.\nKit: ${kitName}\nClass: ${className || "All"}\nStudents: ${totalQty}\nTotal: ₹${totalInr.toLocaleString("en-IN")}\nOrder ID: ${order.id.slice(0, 8)}\n\n— Gowri Uniforms`,
+  }).catch((e) => console.error("[notify]", e));
+
   revalidatePath("/school-admin/bulk-order");
   return { ok: true, orderId: order.id, total: totalInr, qty: totalQty };
 }
