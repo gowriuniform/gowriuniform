@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { notify, orderConfirmationText } from "@/lib/notifications";
+import { deductOrderStock } from "./inventory";
 
 export type CheckoutItem = {
   productId: string;
@@ -117,6 +118,9 @@ export async function verifyCashfreeOrder(cashfreeOrderId: string, dbOrderId: st
     .eq("user_id", user.id);
 
   if (error) return { error: error.message };
+
+  // Deduct stock
+  await deductOrderStock(dbOrderId).catch((e) => console.error("[inventory]", e));
 
   // Notify parent
   const { data: profile } = await supabase
