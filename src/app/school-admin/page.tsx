@@ -7,9 +7,7 @@ export const metadata = { title: "School admin" };
 
 export default async function SchoolAdminHome() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=/school-admin");
 
   const { data: profile } = await supabase
@@ -74,16 +72,13 @@ export default async function SchoolAdminHome() {
       </div>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link
-          href="/school-admin/students"
-          className="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
-        >
+        <Link href="/school-admin/students" className="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800">
           Students & CSV import
         </Link>
-        <Link
-          href="/account"
-          className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
-        >
+        <Link href="/school-admin/bulk-order" className="rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800">
+          Bulk kit order
+        </Link>
+        <Link href="/account" className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50">
           My account
         </Link>
       </div>
