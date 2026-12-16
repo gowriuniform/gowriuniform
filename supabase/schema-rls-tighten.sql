@@ -132,5 +132,99 @@ create policy "Gowri admin insert movements"
     )
   );
 
--- Note: deduct_stock() runs as the table owner / security definer if you mark it so.
--- For payment deduction, prefer calling it with the service role from the server.
+-- ========== ORDERS ==========
+-- Users see and create only their own orders.
+-- School staff can see orders for their school.
+-- Users cannot freely change order status (payment updates use service role).
+
+alter table public.orders enable row level security;
+
+drop policy if exists "Users read own orders" on public.orders;
+drop policy if exists "Users insert own orders" on public.orders;
+
+create policy "Users read own orders"
+  on public.orders for select
+  using (auth.uid() = user_id);
+
+create policy "School staff read school orders"
+  on public.orders for select
+  using (
+    school_id is not null
+    and school_id in (
+      select school_id from public.profiles
+      where id = auth.uid()
+        and role in ('school_admin', 'school_staff', 'gowri_admin')
+        and school_id is not null
+    )
+  );
+
+create policy "Users insert own orders"
+  on public.orders for insert
+  with check (auth.uid() = user_id);
+
+create policy "School staff insert school orders"
+  on public.orders for insert
+  with check (
+    school_id is not null
+    and school_id in (
+      select school_id from public.profiles
+      where id = auth.uid()
+        and role in ('school_admin', 'school_staff', 'gowri_admin')
+        and school_id is not null
+    )
+  );
+
+-- Users can update only limited fields on their own pending orders (e.g. shipping notes).
+-- Status changes (paid, shipped) should be done via service role from the server.
+create policy "Users update own pending orders"
+  on public.orders for update
+  using (auth.uid() = user_id and status = 'pending')
+  with check (auth.uid() = user_id and status = 'pending');
+
+-- ========== ORDER ITEMS ==========
+-- Users can read/insert items only for their own orders.
+-- School staff can read items for their school's orders.
+
+alter table public.order_items enable row level security;
+
+create policy "Users read own order items"
+  on public.order_items for select
+  using (
+    order_id in (select id from public.orders where user_id = auth.uid())
+  );
+
+create policy "School staff read school order items"
+  on public.order_items for select
+  using (
+    order_id in (
+      select id from public.orders
+      where school_id in (
+        select school_id from public.profiles
+        where id = auth.uid()
+          and role in ('school_admin', 'school_staff', 'gowri_admin')
+          and school_id is not null
+      )
+    )
+  );
+
+create policy "Users insert own order items"
+  on public.order_items for insert
+  with check (
+    order_id in (select id from public.orders where user_id = auth.uid())
+  );
+
+create policy "School staff insert school order items"
+  on public.order_items for insert
+  with check (
+    order_id in (
+      select id from public.orders
+      where school_id in (
+        select school_id from public.profiles
+        where id = auth.uid()
+          and role in ('school_admin', 'school_staff', 'gowri_admin')
+          and school_id is not null
+      )
+    )
+  );
+
+-- Note: payment status updates and stock deduction should use the service role key from the server.
